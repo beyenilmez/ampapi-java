@@ -240,6 +240,93 @@ public final class ADSModule extends AMPAPI {
   /**
    * Name Description
    *
+   * @param SourceInstanceId
+   * @param TargetADSInstance
+   * @param NewFriendlyName
+   * @param PostCreate
+   * @param StartOnBoot
+   * @param TargetDatastore
+   * @param LicenceKey
+   * @param NewInstanceUsername
+   * @param NewInstancePassword
+   * @param DeleteSource
+   * @param CopyFiles
+   * @return RunningTask
+   */
+  public Result<RunningTask, AMPError> CloneInstance(
+      UUID SourceInstanceId,
+      UUID TargetADSInstance,
+      @Nullable String NewFriendlyName,
+      @Nullable PostCreateAppActions PostCreate,
+      @Nullable Boolean StartOnBoot,
+      @Nullable Integer TargetDatastore,
+      @Nullable String LicenceKey,
+      @Nullable String NewInstanceUsername,
+      @Nullable String NewInstancePassword,
+      @Nullable Boolean DeleteSource,
+      @Nullable Boolean CopyFiles) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("SourceInstanceId", SourceInstanceId);
+    args.put("TargetADSInstance", TargetADSInstance);
+    args.put("NewFriendlyName", NewFriendlyName);
+    args.put("PostCreate", PostCreate);
+    args.put("StartOnBoot", StartOnBoot);
+    args.put("TargetDatastore", TargetDatastore);
+    args.put("LicenceKey", LicenceKey);
+    args.put("NewInstanceUsername", NewInstanceUsername);
+    args.put("NewInstancePassword", NewInstancePassword);
+    args.put("DeleteSource", DeleteSource);
+    args.put("CopyFiles", CopyFiles);
+    Type type = new TypeToken<RunningTask>() {}.getType();
+    return this.APICall("ADSModule/CloneInstance", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param SourceInstanceId
+   * @param TargetADSInstance
+   * @param NewFriendlyName
+   * @param PostCreate
+   * @param StartOnBoot
+   * @param TargetDatastore
+   * @param LicenceKey
+   * @param NewInstanceUsername
+   * @param NewInstancePassword
+   * @param DeleteSource
+   * @param CopyFiles
+   * @return RunningTask
+   */
+  public CompletionStage<Result<RunningTask, AMPError>> CloneInstanceAsync(
+      UUID SourceInstanceId,
+      UUID TargetADSInstance,
+      @Nullable String NewFriendlyName,
+      @Nullable PostCreateAppActions PostCreate,
+      @Nullable Boolean StartOnBoot,
+      @Nullable Integer TargetDatastore,
+      @Nullable String LicenceKey,
+      @Nullable String NewInstanceUsername,
+      @Nullable String NewInstancePassword,
+      @Nullable Boolean DeleteSource,
+      @Nullable Boolean CopyFiles) {
+    return CompletableFuture.supplyAsync(() ->
+        this.CloneInstance(
+            SourceInstanceId,
+            TargetADSInstance,
+            NewFriendlyName,
+            PostCreate,
+            StartOnBoot,
+            TargetDatastore,
+            LicenceKey,
+            NewInstanceUsername,
+            NewInstancePassword,
+            DeleteSource,
+            CopyFiles));
+  }
+
+  /**
+   * Name Description
+   *
    * @param Id
    * @param NewName
    * @return ActionResult
@@ -904,6 +991,30 @@ public final class ADSModule extends AMPAPI {
   /**
    * Name Description
    *
+   * @param instanceId
+   * @return Map&lt;String, String&gt;
+   */
+  public Result<Map<String, String>, AMPError> GetInstanceLiveSettings(UUID instanceId) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("instanceId", instanceId);
+    Type type = new TypeToken<Map<String, String>>() {}.getType();
+    return this.APICall("ADSModule/GetInstanceLiveSettings", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param instanceId
+   * @return Map&lt;String, String&gt;
+   */
+  public CompletionStage<Result<Map<String, String>, AMPError>> GetInstanceLiveSettingsAsync(
+      UUID instanceId) {
+    return CompletableFuture.supplyAsync(() -> this.GetInstanceLiveSettings(instanceId));
+  }
+
+  /**
+   * Name Description
+   *
    * @param InstanceName
    * @return List&lt;PortUsage&gt;
    */
@@ -1239,6 +1350,30 @@ public final class ADSModule extends AMPAPI {
   public CompletionStage<Result<RunningTask, AMPError>> MoveInstanceDatastoreAsync(
       UUID instanceId, Integer datastoreId) {
     return CompletableFuture.supplyAsync(() -> this.MoveInstanceDatastore(instanceId, datastoreId));
+  }
+
+  /**
+   * Name Description
+   *
+   * @param instanceId
+   * @return ActionResult&lt;String&gt;
+   */
+  public Result<ActionResult<String>, AMPError> PrepareFileTransfer(UUID instanceId) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("instanceId", instanceId);
+    Type type = new TypeToken<ActionResult<String>>() {}.getType();
+    return this.APICall("ADSModule/PrepareFileTransfer", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param instanceId
+   * @return ActionResult&lt;String&gt;
+   */
+  public CompletionStage<Result<ActionResult<String>, AMPError>> PrepareFileTransferAsync(
+      UUID instanceId) {
+    return CompletableFuture.supplyAsync(() -> this.PrepareFileTransfer(instanceId));
   }
 
   /**
@@ -1597,18 +1732,24 @@ public final class ADSModule extends AMPAPI {
    * @param PortMappings
    * @param ApplicationIP
    * @param mustStop
+   * @param AdvertisedAddress
+   * @param AdvertisedAddressIncludesPort
    * @return ActionResult
    */
   public Result<ActionResult, AMPError> SetInstanceNetworkInfo(
       UUID InstanceId,
       Map<String, Integer> PortMappings,
       @Nullable String ApplicationIP,
-      @Nullable Boolean mustStop) {
+      @Nullable Boolean mustStop,
+      @Nullable String AdvertisedAddress,
+      @Nullable Boolean AdvertisedAddressIncludesPort) {
     Map<String, Object> args = new HashMap<>();
     args.put("InstanceId", InstanceId);
     args.put("PortMappings", PortMappings);
     args.put("ApplicationIP", ApplicationIP);
     args.put("mustStop", mustStop);
+    args.put("AdvertisedAddress", AdvertisedAddress);
+    args.put("AdvertisedAddressIncludesPort", AdvertisedAddressIncludesPort);
     Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("ADSModule/SetInstanceNetworkInfo", args, type);
   }
@@ -1620,15 +1761,25 @@ public final class ADSModule extends AMPAPI {
    * @param PortMappings
    * @param ApplicationIP
    * @param mustStop
+   * @param AdvertisedAddress
+   * @param AdvertisedAddressIncludesPort
    * @return ActionResult
    */
   public CompletionStage<Result<ActionResult, AMPError>> SetInstanceNetworkInfoAsync(
       UUID InstanceId,
       Map<String, Integer> PortMappings,
       @Nullable String ApplicationIP,
-      @Nullable Boolean mustStop) {
-    return CompletableFuture.supplyAsync(
-        () -> this.SetInstanceNetworkInfo(InstanceId, PortMappings, ApplicationIP, mustStop));
+      @Nullable Boolean mustStop,
+      @Nullable String AdvertisedAddress,
+      @Nullable Boolean AdvertisedAddressIncludesPort) {
+    return CompletableFuture.supplyAsync(() ->
+        this.SetInstanceNetworkInfo(
+            InstanceId,
+            PortMappings,
+            ApplicationIP,
+            mustStop,
+            AdvertisedAddress,
+            AdvertisedAddressIncludesPort));
   }
 
   /**
@@ -1636,13 +1787,15 @@ public final class ADSModule extends AMPAPI {
    *
    * @param InstanceName
    * @param Suspended
+   * @param SuspendReason
    * @return ActionResult
    */
   public Result<ActionResult, AMPError> SetInstanceSuspended(
-      String InstanceName, Boolean Suspended) {
+      String InstanceName, Boolean Suspended, @Nullable String SuspendReason) {
     Map<String, Object> args = new HashMap<>();
     args.put("InstanceName", InstanceName);
     args.put("Suspended", Suspended);
+    args.put("SuspendReason", SuspendReason);
     Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("ADSModule/SetInstanceSuspended", args, type);
   }
@@ -1652,11 +1805,13 @@ public final class ADSModule extends AMPAPI {
    *
    * @param InstanceName
    * @param Suspended
+   * @param SuspendReason
    * @return ActionResult
    */
   public CompletionStage<Result<ActionResult, AMPError>> SetInstanceSuspendedAsync(
-      String InstanceName, Boolean Suspended) {
-    return CompletableFuture.supplyAsync(() -> this.SetInstanceSuspended(InstanceName, Suspended));
+      String InstanceName, Boolean Suspended, @Nullable String SuspendReason) {
+    return CompletableFuture.supplyAsync(
+        () -> this.SetInstanceSuspended(InstanceName, Suspended, SuspendReason));
   }
 
   /**
@@ -1822,6 +1977,9 @@ public final class ADSModule extends AMPAPI {
    * @param CustomMountBindings
    * @param ExtraContainerPackages
    * @param IsMultiIPAware
+   * @param ContainerCPUSet
+   * @param UseHostModeNetwork
+   * @param SaveOnly
    * @return ActionResult
    */
   public Result<ActionResult, AMPError> UpdateInstanceInfo(
@@ -1841,7 +1999,10 @@ public final class ADSModule extends AMPAPI {
       @Nullable String DisplayGroup,
       @Nullable Map<String, String> CustomMountBindings,
       @Nullable List<String> ExtraContainerPackages,
-      @Nullable Boolean IsMultiIPAware) {
+      @Nullable Boolean IsMultiIPAware,
+      @Nullable String ContainerCPUSet,
+      @Nullable Boolean UseHostModeNetwork,
+      @Nullable Boolean SaveOnly) {
     Map<String, Object> args = new HashMap<>();
     args.put("InstanceId", InstanceId);
     args.put("FriendlyName", FriendlyName);
@@ -1860,6 +2021,9 @@ public final class ADSModule extends AMPAPI {
     args.put("CustomMountBindings", CustomMountBindings);
     args.put("ExtraContainerPackages", ExtraContainerPackages);
     args.put("IsMultiIPAware", IsMultiIPAware);
+    args.put("ContainerCPUSet", ContainerCPUSet);
+    args.put("UseHostModeNetwork", UseHostModeNetwork);
+    args.put("SaveOnly", SaveOnly);
     Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("ADSModule/UpdateInstanceInfo", args, type);
   }
@@ -1884,6 +2048,9 @@ public final class ADSModule extends AMPAPI {
    * @param CustomMountBindings
    * @param ExtraContainerPackages
    * @param IsMultiIPAware
+   * @param ContainerCPUSet
+   * @param UseHostModeNetwork
+   * @param SaveOnly
    * @return ActionResult
    */
   public CompletionStage<Result<ActionResult, AMPError>> UpdateInstanceInfoAsync(
@@ -1903,7 +2070,10 @@ public final class ADSModule extends AMPAPI {
       @Nullable String DisplayGroup,
       @Nullable Map<String, String> CustomMountBindings,
       @Nullable List<String> ExtraContainerPackages,
-      @Nullable Boolean IsMultiIPAware) {
+      @Nullable Boolean IsMultiIPAware,
+      @Nullable String ContainerCPUSet,
+      @Nullable Boolean UseHostModeNetwork,
+      @Nullable Boolean SaveOnly) {
     return CompletableFuture.supplyAsync(() ->
         this.UpdateInstanceInfo(
             InstanceId,
@@ -1922,7 +2092,10 @@ public final class ADSModule extends AMPAPI {
             DisplayGroup,
             CustomMountBindings,
             ExtraContainerPackages,
-            IsMultiIPAware));
+            IsMultiIPAware,
+            ContainerCPUSet,
+            UseHostModeNetwork,
+            SaveOnly));
   }
 
   /**
@@ -2019,11 +2192,14 @@ public final class ADSModule extends AMPAPI {
    * Name Description
    *
    * @param InstanceName
+   * @param RestartIfRunning Start the instance again afterwards if it was running.
    * @return ActionResult
    */
-  public Result<ActionResult, AMPError> UpgradeInstance(String InstanceName) {
+  public Result<ActionResult, AMPError> UpgradeInstance(
+      String InstanceName, @Nullable Boolean RestartIfRunning) {
     Map<String, Object> args = new HashMap<>();
     args.put("InstanceName", InstanceName);
+    args.put("RestartIfRunning", RestartIfRunning);
     Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("ADSModule/UpgradeInstance", args, type);
   }
@@ -2032,9 +2208,12 @@ public final class ADSModule extends AMPAPI {
    * Name Description
    *
    * @param InstanceName
+   * @param RestartIfRunning Start the instance again afterwards if it was running.
    * @return ActionResult
    */
-  public CompletionStage<Result<ActionResult, AMPError>> UpgradeInstanceAsync(String InstanceName) {
-    return CompletableFuture.supplyAsync(() -> this.UpgradeInstance(InstanceName));
+  public CompletionStage<Result<ActionResult, AMPError>> UpgradeInstanceAsync(
+      String InstanceName, @Nullable Boolean RestartIfRunning) {
+    return CompletableFuture.supplyAsync(
+        () -> this.UpgradeInstance(InstanceName, RestartIfRunning));
   }
 }

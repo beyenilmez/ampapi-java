@@ -167,6 +167,123 @@
       "ReturnTypeName": "Void",
       "IsComplexType": false
     },
+    "CloneInstance": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "SourceInstanceId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Guid"
+        },
+        {
+          "Description": "",
+          "Name": "TargetADSInstance",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Guid"
+        },
+        {
+          "Description": "",
+          "Name": "NewFriendlyName",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "PostCreate",
+          "Optional": true,
+          "ParamEnumValues": {
+            "DoNothing": 0,
+            "UpdateOnce": 1,
+            "UpdateAlways": 2,
+            "UpdateAndStartOnce": 3,
+            "UpdateAndStartAlways": 4,
+            "StartAlways": 5
+          },
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "PostCreateAppActions"
+        },
+        {
+          "Description": "",
+          "Name": "StartOnBoot",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "TargetDatastore",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Int32"
+        },
+        {
+          "Description": "",
+          "Name": "LicenceKey",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "NewInstanceUsername",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "NewInstancePassword",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "DeleteSource",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "CopyFiles",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        }
+      ],
+      "ReturnTypeName": "RunningTask",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "ADS.InstanceManagement.CreateInstance"
+      ]
+    },
     "CloneTemplate": {
       "Parameters": [
         {
@@ -607,6 +724,26 @@
       "ReturnTypeName": "InstanceSummary",
       "IsComplexType": true
     },
+    "GetInstanceLiveSettings": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "instanceId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Guid"
+        }
+      ],
+      "ReturnTypeName": "Dictionary<String, String>",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "ADS.InstanceManagement.CreateInstance"
+      ]
+    },
     "GetInstanceNetworkInfo": {
       "Parameters": [
         {
@@ -780,6 +917,26 @@
       ],
       "ReturnTypeName": "RunningTask",
       "IsComplexType": true
+    },
+    "PrepareFileTransfer": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "instanceId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Guid"
+        }
+      ],
+      "ReturnTypeName": "ActionResult<String>",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "ADS.InstanceManagement.CreateInstance"
+      ]
     },
     "ReactivateInstance": {
       "Parameters": [
@@ -1022,6 +1179,24 @@
           "Optional": true,
           "ParamEnumValues": null,
           "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "AdvertisedAddress",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "AdvertisedAddressIncludesPort",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
         }
       ],
       "ReturnTypeName": "ActionResult",
@@ -1040,6 +1215,15 @@
           "Name": "Suspended",
           "Optional": false,
           "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "SuspendReason",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
         }
       ],
       "ReturnTypeName": "ActionResult",
@@ -1229,6 +1413,33 @@
           "Optional": true,
           "ParamEnumValues": null,
           "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "ContainerCPUSet",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "UseHostModeNetwork",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Nullable<Boolean>"
+        },
+        {
+          "Description": "",
+          "Name": "SaveOnly",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
         }
       ],
       "ReturnTypeName": "ActionResult",
@@ -1307,6 +1518,15 @@
           "Name": "InstanceName",
           "Optional": false,
           "TypeName": "String"
+        },
+        {
+          "Description": "Start the instance again afterwards if it was running.",
+          "Name": "RestartIfRunning",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
         }
       ],
       "ReturnTypeName": "ActionResult",
@@ -1315,28 +1535,71 @@
   },
   "AnalyticsPlugin": {
     "GetAnalyticsSummary": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "PeriodDays",
           "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Int32"
         },
         {
           "Description": "",
           "Name": "StartDate",
           "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Nullable<DateTime>"
         },
         {
           "Description": "",
           "Name": "Filters",
           "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Dictionary<String, String>"
+        },
+        {
+          "Description": "",
+          "Name": "PlayerCount",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Int32"
         }
       ],
       "ReturnTypeName": "Object",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Analytics.Analytics.AccessAnalytics"
+      ]
+    },
+    "GetUserDetails": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "Username",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "Object",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Analytics.Analytics.AccessUserDetails"
+      ]
     }
   },
   "CommonCorePlugin": {},
@@ -1537,6 +1800,35 @@
       "ReturnTypeName": "ActionResult",
       "IsComplexType": true
     },
+    "ConvertUserToOIDC": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "Username",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "OIDCSub",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Core.UserManagement.UpdateUserInfo"
+      ]
+    },
     "CreateRole": {
       "Parameters": [
         {
@@ -1568,6 +1860,24 @@
           "Description": "",
           "Name": "Username",
           "Optional": false,
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "IsOIDCUser",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "OIDCSub",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
@@ -1910,13 +2220,6 @@
       "Parameters": [
         {
           "Description": "",
-          "Name": "state",
-          "Optional": true,
-          "ParamEnumValues": null,
-          "TypeName": "String"
-        },
-        {
-          "Description": "",
           "Name": "redirect_uri",
           "Optional": true,
           "ParamEnumValues": null,
@@ -1925,6 +2228,24 @@
       ],
       "ReturnTypeName": "String",
       "IsComplexType": false
+    },
+    "GetOIDCLogoutUrl": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "redirect_uri",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "String",
+      "IsComplexType": false,
+      "RequiredPermissions": []
     },
     "GetPermissionsSpec": {
       "Parameters": [],
@@ -2013,6 +2334,16 @@
       "Parameters": [],
       "ReturnTypeName": "StatusResponse",
       "IsComplexType": true
+    },
+    "GetStructuredDiagnostics": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [],
+      "ReturnTypeName": "Dictionary<String, Object>",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Core.Special.Diagnostics"
+      ]
     },
     "GetTasks": {
       "Parameters": [],
@@ -2155,6 +2486,15 @@
           "Optional": false,
           "ParamEnumValues": null,
           "TypeName": "Nullable<Guid>"
+        },
+        {
+          "Description": "",
+          "Name": "state",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
         }
       ],
       "ReturnTypeName": "JObject",
@@ -2231,6 +2571,26 @@
       "Parameters": [],
       "ReturnTypeName": "Void",
       "IsComplexType": false
+    },
+    "RevertUserFromOIDC": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "Username",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Core.UserManagement.UpdateUserInfo"
+      ]
     },
     "RevokeWebauthnCredential": {
       "Parameters": [
@@ -2419,6 +2779,35 @@
       "ReturnTypeName": "ActionResult",
       "IsComplexType": true
     },
+    "UpdateOIDCSub": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "Username",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "OIDCSub",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Core.UserManagement.UpdateUserInfo"
+      ]
+    },
     "UpdatePublicKey": {
       "Description": null,
       "Returns": null,
@@ -2433,6 +2822,16 @@
       ],
       "ReturnTypeName": "ActionResult",
       "IsComplexType": true
+    },
+    "UpdateTools": {
+      "Description": "Updates the AMP system tools (ampinstmgr) to the latest release.",
+      "Returns": "",
+      "Parameters": [],
+      "ReturnTypeName": "ActionResult<String>",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Core.Special.UpgradeAMP"
+      ]
     },
     "UpdateUserInfo": {
       "Parameters": [
@@ -2599,6 +2998,15 @@
           "Name": "PathToArchive",
           "Optional": false,
           "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "OverwriteExisting",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
         }
       ],
       "ReturnTypeName": "ActionResult",
@@ -2635,6 +3043,26 @@
       ],
       "ReturnTypeName": "ActionResult",
       "IsComplexType": true
+    },
+    "DownloadFolderAsZip": {
+      "Description": "Download an entire folder as a zip archive",
+      "Returns": "",
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "DirectoryPath",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "ActionResult<String>",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "FileManager.FileManager.DownloadFiles"
+      ]
     },
     "Dummy": {
       "Parameters": [],
@@ -2811,6 +3239,35 @@
       "ReturnTypeName": "ActionResult",
       "IsComplexType": true
     },
+    "UploadFolder": {
+      "Description": "Upload an entire folder as a set of files with relative paths",
+      "Returns": "",
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "TargetDirectory",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "Files",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "List<FolderUploadFile>"
+        }
+      ],
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "FileManager.FileManager.UploadFiles"
+      ]
+    },
     "WriteFileChunk": {
       "Parameters": [
         {
@@ -2842,140 +3299,260 @@
       "IsComplexType": false
     }
   },
-  "FiveMModule": {},
   "GenericModule": {
     "ImportConfig": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "filename",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
-      "ReturnTypeName": "Dictionary<String, String>",
-      "IsComplexType": false
+      "ReturnTypeName": "JObject",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Generic.GenericConfig.ImportConfig"
+      ]
+    },
+    "RefreshRemoteOptions": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "fieldName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": []
+    },
+    "RefreshToolDiscovery": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "fieldName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": []
     },
     "ReloadGenericConfig": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Generic.GenericConfig.ReloadGenericConfig"
+      ]
     },
     "RequestServerInfo": {
       "Description": null,
       "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": []
     }
   },
   "LocalFileBackupPlugin": {
+    "BackupWillStopServer": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [],
+      "ReturnTypeName": "Boolean",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.ViewBackupsList"
+      ]
+    },
     "DeleteFromS3": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "BackupId",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Guid"
         }
       ],
       "ReturnTypeName": "ActionResult",
-      "IsComplexType": true
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.DeleteBackup"
+      ]
     },
     "DeleteLocalBackup": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "BackupId",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Guid"
         }
       ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.DeleteBackup"
+      ]
     },
     "DownloadFromS3": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "BackupId",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Guid"
         }
       ],
       "ReturnTypeName": "RunningTask",
-      "IsComplexType": true
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.TransferBackup"
+      ]
     },
     "GetBackups": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "List<BackupManifest>",
-      "IsComplexType": true
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.ViewBackupsList"
+      ]
     },
     "RefreshBackupList": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.ViewBackupsList"
+      ]
     },
     "RestoreBackup": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "BackupId",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Guid"
         },
         {
           "Description": "",
           "Name": "DeleteExistingData",
           "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Boolean"
         }
       ],
       "ReturnTypeName": "ActionResult",
-      "IsComplexType": true
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.RestoreBackup"
+      ]
     },
     "SetBackupSticky": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "BackupId",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Guid"
         },
         {
           "Description": "",
           "Name": "Sticky",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Boolean"
         }
       ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.ToggleStickiness"
+      ]
     },
     "TakeBackup": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "Title",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         },
         {
           "Description": "",
           "Name": "Description",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         },
         {
           "Description": "",
           "Name": "Sticky",
           "Optional": false,
-          "TypeName": "Boolean"
-        },
-        {
-          "Description": "",
-          "Name": "WasCreatedAutomatically",
-          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Boolean"
         },
         {
@@ -2983,6 +3560,8 @@
           "Name": "Local",
           "Optional": true,
           "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Boolean"
         },
         {
@@ -2990,266 +3569,185 @@
           "Name": "S3",
           "Optional": true,
           "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "WasCreatedAutomatically",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "DirtyOnly",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        },
+        {
+          "Description": "",
+          "Name": "BackupWhileRunning",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Nullable<Boolean>"
         }
       ],
       "ReturnTypeName": "ActionResult",
-      "IsComplexType": true
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.CreateBackup"
+      ]
     },
     "UploadToS3": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "BackupId",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Guid"
         }
       ],
       "ReturnTypeName": "RunningTask",
-      "IsComplexType": true
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "LocalFileBackup.Backup.TransferBackup"
+      ]
     }
   },
   "MinecraftModule": {
     "AcceptEULA": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Boolean",
-      "IsComplexType": false
-    },
-    "AddOPEntry": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "UserOrUUID",
-          "Optional": false,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "ActionResult",
-      "IsComplexType": true
-    },
-    "AddToWhitelist": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "UserOrUUID",
-          "Optional": false,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "ActionResult",
-      "IsComplexType": true
+      "IsComplexType": false,
+      "RequiredPermissions": []
     },
     "BanUserByID": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "ID",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
-    },
-    "BukGetCategories": {
-      "Parameters": [],
-      "ReturnTypeName": "JSONRawResponse",
-      "IsComplexType": true
-    },
-    "BukGetInstallUpdatePlugin": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "pluginId",
-          "Optional": false,
-          "TypeName": "Int32"
-        }
-      ],
-      "ReturnTypeName": "RunningTask",
-      "IsComplexType": true
-    },
-    "BukGetInstalledPlugins": {
-      "Parameters": [],
-      "ReturnTypeName": "JSONRawResponse",
-      "IsComplexType": true
-    },
-    "BukGetPluginInfo": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "PluginId",
-          "Optional": false,
-          "TypeName": "Int32"
-        }
-      ],
-      "ReturnTypeName": "JSONRawResponse",
-      "IsComplexType": true
-    },
-    "BukGetPluginsForCategory": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "CategoryId",
-          "Optional": false,
-          "TypeName": "String"
-        },
-        {
-          "Description": "",
-          "Name": "PageNumber",
-          "Optional": false,
-          "TypeName": "Int32"
-        },
-        {
-          "Description": "",
-          "Name": "PageSize",
-          "Optional": false,
-          "TypeName": "Int32"
-        }
-      ],
-      "ReturnTypeName": "JSONRawResponse",
-      "IsComplexType": true
-    },
-    "BukGetPopularPlugins": {
-      "Parameters": [],
-      "ReturnTypeName": "JSONRawResponse",
-      "IsComplexType": true
-    },
-    "BukGetRemovePlugin": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "PluginId",
-          "Optional": false,
-          "TypeName": "Int32"
-        }
-      ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
-    },
-    "BukGetSearch": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "Query",
-          "Optional": false,
-          "TypeName": "String"
-        },
-        {
-          "Description": "",
-          "Name": "PageNumber",
-          "Optional": false,
-          "TypeName": "Int32"
-        },
-        {
-          "Description": "",
-          "Name": "PageSize",
-          "Optional": false,
-          "TypeName": "Int32"
-        }
-      ],
-      "ReturnTypeName": "JSONRawResponse",
-      "IsComplexType": true
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Minecraft.InGameActions.BanPlayer"
+      ]
     },
     "ClearInventoryByID": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "ID",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Minecraft.InGameActions.ClearInventory"
+      ]
     },
     "GetFailureReason": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "String",
-      "IsComplexType": false
-    },
-    "GetHeadByUUID": {
-      "Description": "Get a skin as a base64 string",
-      "Returns": "",
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "id",
-          "Optional": false,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "String",
-      "IsComplexType": false
-    },
-    "GetOPWhitelist": {
-      "Parameters": [],
-      "ReturnTypeName": "UserAccessData",
-      "IsComplexType": true
-    },
-    "GetWhitelist": {
-      "Parameters": [],
-      "ReturnTypeName": "List<WhitelistEntry>",
-      "IsComplexType": true
+      "IsComplexType": false,
+      "RequiredPermissions": []
     },
     "KickUserByID": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "ID",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Minecraft.InGameActions.KickPlayers"
+      ]
     },
     "KillByID": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "ID",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Minecraft.InGameActions.KillPlayers"
+      ]
     },
-    "LoadOPList": {
+    "RefreshVersionLists": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
-      "ReturnTypeName": "List<OPEntry>",
-      "IsComplexType": true
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": []
+    },
+    "RefreshVersionListsIfStale": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [],
+      "ReturnTypeName": "Task",
+      "IsComplexType": false,
+      "RequiredPermissions": []
     },
     "RejectEULA": {
       "Description": null,
       "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Boolean",
-      "IsComplexType": false
-    },
-    "RemoveOPEntry": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "UserOrUUID",
-          "Optional": false,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
-    },
-    "RemoveWhitelistEntry": {
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "UserOrUUID",
-          "Optional": false,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": []
     },
     "SmiteByID": {
       "Description": "Strike a player with lightning",
@@ -3259,18 +3757,29 @@
           "Description": "",
           "Name": "ID",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Minecraft.InGameActions.KillPlayers"
+      ]
     }
   },
   "RCONPlugin": {
     "Dummy": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "RCON.RCONPassthru.Connect"
+      ]
     }
   },
   "RustModule": {
@@ -3283,11 +3792,16 @@
           "Name": "ID",
           "Optional": false,
           "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Rust.InGameAction.BanPlayer"
+      ]
     },
     "Kick": {
       "Description": null,
@@ -3298,183 +3812,601 @@
           "Name": "ID",
           "Optional": false,
           "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Rust.InGameAction.KickPlayer"
+      ]
     },
     "WipeBlueprints": {
       "Description": null,
       "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Rust.InGameAction.WipeBlueprints"
+      ]
     },
     "WipeMap": {
       "Description": null,
       "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Rust.InGameAction.WipeMap"
+      ]
     }
   },
-  "srcdsModule": {
-    "BanUserByID": {
+  "StorePlugin": {
+    "ClearStoreData": {
       "Description": null,
       "Returns": null,
       "Parameters": [
         {
           "Description": "",
-          "Name": "ID",
+          "Name": "StoreName",
           "Optional": false,
           "ParamEnumValues": null,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
-    },
-    "GetMapCycle": {
-      "Description": null,
-      "Returns": null,
-      "Parameters": [],
-      "ReturnTypeName": "List<String>",
-      "IsComplexType": false
-    },
-    "InsertMapEntry": {
-      "Description": null,
-      "Returns": null,
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "MapName",
-          "Optional": false,
-          "ParamEnumValues": null,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
-    },
-    "KickUserByID": {
-      "Description": null,
-      "Returns": null,
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "ID",
-          "Optional": false,
-          "ParamEnumValues": null,
-          "TypeName": "String"
-        }
-      ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
-    },
-    "MoveMapEntry": {
-      "Description": null,
-      "Returns": null,
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "Index",
-          "Optional": false,
-          "ParamEnumValues": null,
-          "TypeName": "Int32"
-        },
-        {
-          "Description": "",
-          "Name": "NewIndex",
-          "Optional": false,
-          "ParamEnumValues": null,
-          "TypeName": "Int32"
-        }
-      ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
-    },
-    "RecordDemo": {
-      "Description": null,
-      "Returns": null,
-      "Parameters": [
-        {
-          "Description": "",
-          "Name": "Name",
-          "Optional": false,
-          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "ActionResult",
-      "IsComplexType": true
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.InstallStoreEntries"
+      ]
     },
-    "RemoveMapEntry": {
+    "GetAvailableStores": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [],
+      "ReturnTypeName": "IEnumerable<JObject>",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
+    },
+    "GetStoreCategories": {
       "Description": null,
       "Returns": null,
       "Parameters": [
         {
           "Description": "",
-          "Name": "Index",
+          "Name": "StoreName",
           "Optional": false,
           "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "IEnumerable<JObject>",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
+    },
+    "GetStoreEntriesForCategory": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "CategoryId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "CategoryType",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "page",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Int32"
+        },
+        {
+          "Description": "",
+          "Name": "pageSize",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "Int32"
         }
       ],
-      "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "ReturnTypeName": "PagedRecords<JObject>",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
     },
-    "ReplaceMapList": {
+    "GetStoreEntry": {
       "Description": null,
       "Returns": null,
       "Parameters": [
         {
           "Description": "",
-          "Name": "MapList",
+          "Name": "StoreName",
           "Optional": false,
           "ParamEnumValues": null,
-          "TypeName": "String[]"
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "EntryId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "JObject",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.InstallStoreEntries"
+      ]
+    },
+    "GetStoreFilterKeys": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "IEnumerable<String>",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
+    },
+    "GetStoreFilterSelections": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "Dictionary<String, String>",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
+    },
+    "GetStoreFilterValues": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "FilterKey",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "IEnumerable<String>",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
+    },
+    "InstallStoreEntry": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "EntryId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "RunningTask",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.InstallStoreEntries"
+      ]
+    },
+    "SearchStore": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "SearchQuery",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "page",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Int32"
+        },
+        {
+          "Description": "",
+          "Name": "pageSize",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Int32"
+        }
+      ],
+      "ReturnTypeName": "PagedRecords<JObject>",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
+    },
+    "SetStoreEntryAutoUpdate": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "EntryId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "AutoUpdate",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        }
+      ],
+      "ReturnTypeName": "Task",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Store.Store.InstallStoreEntries"
+      ]
+    },
+    "SetStoreEntryDisabled": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "EntryId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "Disabled",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Boolean"
+        }
+      ],
+      "ReturnTypeName": "Task",
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Store.Store.InstallStoreEntries"
+      ]
+    },
+    "SetStoreFilterSelections": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "Filters",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "Dictionary<String, String>"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Store.Store.BrowseStores"
+      ]
+    },
+    "UninstallStoreEntry": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "EntryId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "ActionResult",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.InstallStoreEntries"
+      ]
+    },
+    "UpdateEverything": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [],
+      "ReturnTypeName": "RunningTask",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.UpdateStoreEntries"
+      ]
+    },
+    "UpdateStoreEntries": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "RunningTask",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.UpdateStoreEntries"
+      ]
+    },
+    "UpdateStoreEntry": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "StoreName",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "EntryId",
+          "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "RunningTask",
+      "IsComplexType": true,
+      "RequiredPermissions": [
+        "Store.Store.UpdateStoreEntries"
+      ]
+    }
+  },
+  "WebhookPlugin": {
+    "TriggerWebhookEvent": {
+      "Description": null,
+      "Returns": null,
+      "Parameters": [
+        {
+          "Description": "",
+          "Name": "payload",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        },
+        {
+          "Description": "",
+          "Name": "data",
+          "Optional": true,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
+          "TypeName": "String"
+        }
+      ],
+      "ReturnTypeName": "Void",
+      "IsComplexType": false,
+      "RequiredPermissions": []
     }
   },
   "steamcmdplugin": {
     "CancelSteamGuard": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Core.AppManagement.UpdateApplication"
+      ]
     },
     "SteamGuardCode": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "code",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Core.AppManagement.UpdateApplication"
+      ]
     },
     "SteamUsernamePassword": {
+      "Description": null,
+      "Returns": null,
       "Parameters": [
         {
           "Description": "",
           "Name": "username",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         },
         {
           "Description": "",
           "Name": "password",
           "Optional": false,
+          "ParamEnumValues": null,
+          "Placeholder": "",
+          "Suffix": "",
           "TypeName": "String"
         }
       ],
       "ReturnTypeName": "Void",
-      "IsComplexType": false
+      "IsComplexType": false,
+      "RequiredPermissions": [
+        "Core.AppManagement.UpdateApplication"
+      ]
     }
   }
 }

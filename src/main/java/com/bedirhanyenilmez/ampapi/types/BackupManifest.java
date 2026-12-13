@@ -6,6 +6,7 @@ import java.util.UUID;
 /**
  * A backup manifest
  *
+ * @param CompressedSizeBytes The compressed size in bytes
  * @param CreatedAutomatically Whether the backup was created automatically
  * @param Description The description
  * @param HashSHA1 The SHA1 hash
@@ -24,6 +25,7 @@ import java.util.UUID;
  * @param ParentManifest The parent manifest
  */
 public record BackupManifest(
+    Long CompressedSizeBytes,
     Boolean CreatedAutomatically,
     String Description,
     String HashSHA1,
@@ -38,5 +40,5 @@ public record BackupManifest(
     Boolean StoredRemotely,
     String TakenBy,
     String Timestamp,
-    Integer TotalSizeBytes,
+    Long TotalSizeBytes,
     Optional<UUID> ParentManifest) {}

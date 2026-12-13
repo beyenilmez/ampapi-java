@@ -23,6 +23,25 @@ public final class LocalFileBackupPlugin extends AMPAPI {
   /**
    * Name Description
    *
+   * @return Boolean
+   */
+  public Result<Boolean, AMPError> BackupWillStopServer() {
+    Type type = new TypeToken<Boolean>() {}.getType();
+    return this.APICall("LocalFileBackupPlugin/BackupWillStopServer", type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @return Boolean
+   */
+  public CompletionStage<Result<Boolean, AMPError>> BackupWillStopServerAsync() {
+    return CompletableFuture.supplyAsync(() -> this.BackupWillStopServer());
+  }
+
+  /**
+   * Name Description
+   *
    * @param BackupId
    * @return ActionResult
    */
@@ -47,12 +66,12 @@ public final class LocalFileBackupPlugin extends AMPAPI {
    * Name Description
    *
    * @param BackupId
-   * @return Void
+   * @return ActionResult
    */
-  public Result<Void, AMPError> DeleteLocalBackup(UUID BackupId) {
+  public Result<ActionResult, AMPError> DeleteLocalBackup(UUID BackupId) {
     Map<String, Object> args = new HashMap<>();
     args.put("BackupId", BackupId);
-    Type type = new TypeToken<Void>() {}.getType();
+    Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("LocalFileBackupPlugin/DeleteLocalBackup", args, type);
   }
 
@@ -60,9 +79,9 @@ public final class LocalFileBackupPlugin extends AMPAPI {
    * Name Description
    *
    * @param BackupId
-   * @return Void
+   * @return ActionResult
    */
-  public CompletionStage<Result<Void, AMPError>> DeleteLocalBackupAsync(UUID BackupId) {
+  public CompletionStage<Result<ActionResult, AMPError>> DeleteLocalBackupAsync(UUID BackupId) {
     return CompletableFuture.supplyAsync(() -> this.DeleteLocalBackup(BackupId));
   }
 
@@ -160,13 +179,13 @@ public final class LocalFileBackupPlugin extends AMPAPI {
    *
    * @param BackupId
    * @param Sticky
-   * @return Void
+   * @return ActionResult
    */
-  public Result<Void, AMPError> SetBackupSticky(UUID BackupId, Boolean Sticky) {
+  public Result<ActionResult, AMPError> SetBackupSticky(UUID BackupId, Boolean Sticky) {
     Map<String, Object> args = new HashMap<>();
     args.put("BackupId", BackupId);
     args.put("Sticky", Sticky);
-    Type type = new TypeToken<Void>() {}.getType();
+    Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("LocalFileBackupPlugin/SetBackupSticky", args, type);
   }
 
@@ -175,9 +194,9 @@ public final class LocalFileBackupPlugin extends AMPAPI {
    *
    * @param BackupId
    * @param Sticky
-   * @return Void
+   * @return ActionResult
    */
-  public CompletionStage<Result<Void, AMPError>> SetBackupStickyAsync(
+  public CompletionStage<Result<ActionResult, AMPError>> SetBackupStickyAsync(
       UUID BackupId, Boolean Sticky) {
     return CompletableFuture.supplyAsync(() -> this.SetBackupSticky(BackupId, Sticky));
   }
@@ -188,25 +207,31 @@ public final class LocalFileBackupPlugin extends AMPAPI {
    * @param Title
    * @param Description
    * @param Sticky
-   * @param WasCreatedAutomatically
    * @param Local
    * @param S3
+   * @param WasCreatedAutomatically
+   * @param DirtyOnly
+   * @param BackupWhileRunning
    * @return ActionResult
    */
   public Result<ActionResult, AMPError> TakeBackup(
       String Title,
       String Description,
       Boolean Sticky,
-      @Nullable Boolean WasCreatedAutomatically,
       @Nullable Boolean Local,
-      @Nullable Boolean S3) {
+      @Nullable Boolean S3,
+      @Nullable Boolean WasCreatedAutomatically,
+      @Nullable Boolean DirtyOnly,
+      @Nullable Boolean BackupWhileRunning) {
     Map<String, Object> args = new HashMap<>();
     args.put("Title", Title);
     args.put("Description", Description);
     args.put("Sticky", Sticky);
-    args.put("WasCreatedAutomatically", WasCreatedAutomatically);
     args.put("Local", Local);
     args.put("S3", S3);
+    args.put("WasCreatedAutomatically", WasCreatedAutomatically);
+    args.put("DirtyOnly", DirtyOnly);
+    args.put("BackupWhileRunning", BackupWhileRunning);
     Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("LocalFileBackupPlugin/TakeBackup", args, type);
   }
@@ -217,20 +242,32 @@ public final class LocalFileBackupPlugin extends AMPAPI {
    * @param Title
    * @param Description
    * @param Sticky
-   * @param WasCreatedAutomatically
    * @param Local
    * @param S3
+   * @param WasCreatedAutomatically
+   * @param DirtyOnly
+   * @param BackupWhileRunning
    * @return ActionResult
    */
   public CompletionStage<Result<ActionResult, AMPError>> TakeBackupAsync(
       String Title,
       String Description,
       Boolean Sticky,
-      @Nullable Boolean WasCreatedAutomatically,
       @Nullable Boolean Local,
-      @Nullable Boolean S3) {
-    return CompletableFuture.supplyAsync(
-        () -> this.TakeBackup(Title, Description, Sticky, WasCreatedAutomatically, Local, S3));
+      @Nullable Boolean S3,
+      @Nullable Boolean WasCreatedAutomatically,
+      @Nullable Boolean DirtyOnly,
+      @Nullable Boolean BackupWhileRunning) {
+    return CompletableFuture.supplyAsync(() ->
+        this.TakeBackup(
+            Title,
+            Description,
+            Sticky,
+            Local,
+            S3,
+            WasCreatedAutomatically,
+            DirtyOnly,
+            BackupWhileRunning));
   }
 
   /**

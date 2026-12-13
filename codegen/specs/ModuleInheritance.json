@@ -4,16 +4,9 @@
     "CommonCorePlugin",
     "Core",
     "EmailSenderPlugin",
-    "FileManagerPlugin"
-  ],
-  "FiveM": [
-    "AnalyticsPlugin",
-    "CommonCorePlugin",
-    "Core",
-    "EmailSenderPlugin",
     "FileManagerPlugin",
-    "FiveMModule",
-    "LocalFileBackupPlugin"
+    "StorePlugin",
+    "WebhookPlugin"
   ],
   "GenericModule": [
     "AnalyticsPlugin",
@@ -24,6 +17,8 @@
     "GenericModule",
     "LocalFileBackupPlugin",
     "RCONPlugin",
+    "StorePlugin",
+    "WebhookPlugin",
     "steamcmdplugin"
   ],
   "Minecraft": [
@@ -33,7 +28,9 @@
     "EmailSenderPlugin",
     "FileManagerPlugin",
     "LocalFileBackupPlugin",
-    "MinecraftModule"
+    "MinecraftModule",
+    "StorePlugin",
+    "WebhookPlugin"
   ],
   "Rust": [
     "AnalyticsPlugin",
@@ -44,17 +41,8 @@
     "LocalFileBackupPlugin",
     "RCONPlugin",
     "RustModule",
-    "steamcmdplugin"
-  ],
-  "srcds": [
-    "AnalyticsPlugin",
-    "CommonCorePlugin",
-    "Core",
-    "EmailSenderPlugin",
-    "FileManagerPlugin",
-    "LocalFileBackupPlugin",
-    "RCONPlugin",
-    "srcdsModule",
+    "StorePlugin",
+    "WebhookPlugin",
     "steamcmdplugin"
   ]
 }

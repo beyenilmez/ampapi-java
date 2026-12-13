@@ -24,4 +24,4 @@ public record DirectoryListing(
     Boolean IsExcludedFromBackups,
     Boolean IsVirtualDirectory,
     String Modified,
-    Integer SizeBytes) {}
+    Long SizeBytes) {}

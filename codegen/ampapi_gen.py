@@ -20,7 +20,7 @@ cs_to_java = {
     "Float": "Float",
     "Guid": "UUID",
     "Int32": "Integer",
-    "Int64": "Integer",
+    "Int64": "Long",
     "IEnumerable": "List",
     "IPAddress": "InetAddress",
     "JSONRawResponse": "Map<String, Object>",

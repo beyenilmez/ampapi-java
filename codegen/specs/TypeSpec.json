@@ -887,6 +887,11 @@
         "Description": "A backup manifest",
         "Fields": [
             {
+                "Description": "The compressed size in bytes",
+                "Name": "CompressedSizeBytes",
+                "TypeName": "Int64"
+            },
+            {
                 "Description": "Whether the backup was created automatically",
                 "Name": "CreatedAutomatically",
                 "TypeName": "Boolean"
@@ -1441,6 +1446,21 @@
                 "Description": "The length of the data in bytes",
                 "Name": "BytesLength",
                 "TypeName": "Int32"
+            }
+        ]
+    },
+    "FolderUploadFile": {
+        "Description": "A file included in a folder upload",
+        "Fields": [
+            {
+                "Description": "Relative path of the file",
+                "Name": "RelativePath",
+                "TypeName": "String"
+            },
+            {
+                "Description": "Base64-encoded file contents",
+                "Name": "Base64Data",
+                "TypeName": "String"
             }
         ]
     },
@@ -2619,6 +2639,47 @@
                 "TypeName": "String"
             }
         ]
+    },
+    "PagedRecords": {
+        "Description": "A page of records with pagination metadata",
+        "Fields": [
+            {
+                "Description": "Total number of matching records",
+                "Name": "TotalCount",
+                "TypeName": "Int32"
+            },
+            {
+                "Description": "Zero-based page index",
+                "Name": "PageIndex",
+                "TypeName": "Int32"
+            },
+            {
+                "Description": "Maximum number of records per page",
+                "Name": "PageSize",
+                "TypeName": "Int32"
+            },
+            {
+                "Description": "Total number of pages",
+                "Name": "TotalPages",
+                "TypeName": "Int32"
+            },
+            {
+                "Description": "Whether a next page exists",
+                "Name": "HasNextPage",
+                "TypeName": "Boolean"
+            },
+            {
+                "Description": "Whether a previous page exists",
+                "Name": "HasPreviousPage",
+                "TypeName": "Boolean"
+            },
+            {
+                "Description": "Records on the current page",
+                "Name": "Records",
+                "TypeName": "List<Generic>"
+            }
+        ],
+        "SpecialType": "Generic"
     },
     "PortProtocol": {
         "Description": "Represents the port protocol",

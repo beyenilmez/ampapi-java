@@ -16,7 +16,7 @@ package com.bedirhanyenilmez.ampapi.types;
 public record ProvisionFitness(
     Boolean Available,
     Double CPUServiceRatio,
-    Integer FreeDiskMB,
+    Long FreeDiskMB,
     Integer FreeRAMMB,
     Float LoadAvg,
     Integer RemainingInstanceSlots,

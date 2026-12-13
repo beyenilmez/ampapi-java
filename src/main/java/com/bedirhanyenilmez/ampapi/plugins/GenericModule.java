@@ -21,12 +21,12 @@ public final class GenericModule extends AMPAPI {
    * Name Description
    *
    * @param filename
-   * @return Map&lt;String, String&gt;
+   * @return Map&lt;String, Object&gt;
    */
-  public Result<Map<String, String>, AMPError> ImportConfig(String filename) {
+  public Result<Map<String, Object>, AMPError> ImportConfig(String filename) {
     Map<String, Object> args = new HashMap<>();
     args.put("filename", filename);
-    Type type = new TypeToken<Map<String, String>>() {}.getType();
+    Type type = new TypeToken<Map<String, Object>>() {}.getType();
     return this.APICall("GenericModule/ImportConfig", args, type);
   }
 
@@ -34,10 +34,58 @@ public final class GenericModule extends AMPAPI {
    * Name Description
    *
    * @param filename
-   * @return Map&lt;String, String&gt;
+   * @return Map&lt;String, Object&gt;
    */
-  public CompletionStage<Result<Map<String, String>, AMPError>> ImportConfigAsync(String filename) {
+  public CompletionStage<Result<Map<String, Object>, AMPError>> ImportConfigAsync(String filename) {
     return CompletableFuture.supplyAsync(() -> this.ImportConfig(filename));
+  }
+
+  /**
+   * Name Description
+   *
+   * @param fieldName
+   * @return ActionResult
+   */
+  public Result<ActionResult, AMPError> RefreshRemoteOptions(String fieldName) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("fieldName", fieldName);
+    Type type = new TypeToken<ActionResult>() {}.getType();
+    return this.APICall("GenericModule/RefreshRemoteOptions", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param fieldName
+   * @return ActionResult
+   */
+  public CompletionStage<Result<ActionResult, AMPError>> RefreshRemoteOptionsAsync(
+      String fieldName) {
+    return CompletableFuture.supplyAsync(() -> this.RefreshRemoteOptions(fieldName));
+  }
+
+  /**
+   * Name Description
+   *
+   * @param fieldName
+   * @return ActionResult
+   */
+  public Result<ActionResult, AMPError> RefreshToolDiscovery(String fieldName) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("fieldName", fieldName);
+    Type type = new TypeToken<ActionResult>() {}.getType();
+    return this.APICall("GenericModule/RefreshToolDiscovery", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param fieldName
+   * @return ActionResult
+   */
+  public CompletionStage<Result<ActionResult, AMPError>> RefreshToolDiscoveryAsync(
+      String fieldName) {
+    return CompletableFuture.supplyAsync(() -> this.RefreshToolDiscovery(fieldName));
   }
 
   /**

@@ -313,6 +313,34 @@ public final class Core extends AMPAPI {
   /**
    * Name Description
    *
+   * @param Username
+   * @param OIDCSub
+   * @return ActionResult
+   */
+  public Result<ActionResult, AMPError> ConvertUserToOIDC(
+      String Username, @Nullable String OIDCSub) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("Username", Username);
+    args.put("OIDCSub", OIDCSub);
+    Type type = new TypeToken<ActionResult>() {}.getType();
+    return this.APICall("Core/ConvertUserToOIDC", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param Username
+   * @param OIDCSub
+   * @return ActionResult
+   */
+  public CompletionStage<Result<ActionResult, AMPError>> ConvertUserToOIDCAsync(
+      String Username, @Nullable String OIDCSub) {
+    return CompletableFuture.supplyAsync(() -> this.ConvertUserToOIDC(Username, OIDCSub));
+  }
+
+  /**
+   * Name Description
+   *
    * @param Name
    * @param AsCommonRole
    * @return ActionResult&lt;UUID&gt;
@@ -361,11 +389,16 @@ public final class Core extends AMPAPI {
    * Name Description
    *
    * @param Username
+   * @param IsOIDCUser
+   * @param OIDCSub
    * @return ActionResult&lt;UUID&gt;
    */
-  public Result<ActionResult<UUID>, AMPError> CreateUser(String Username) {
+  public Result<ActionResult<UUID>, AMPError> CreateUser(
+      String Username, @Nullable Boolean IsOIDCUser, @Nullable String OIDCSub) {
     Map<String, Object> args = new HashMap<>();
     args.put("Username", Username);
+    args.put("IsOIDCUser", IsOIDCUser);
+    args.put("OIDCSub", OIDCSub);
     Type type = new TypeToken<ActionResult<UUID>>() {}.getType();
     return this.APICall("Core/CreateUser", args, type);
   }
@@ -374,10 +407,13 @@ public final class Core extends AMPAPI {
    * Name Description
    *
    * @param Username
+   * @param IsOIDCUser
+   * @param OIDCSub
    * @return ActionResult&lt;UUID&gt;
    */
-  public CompletionStage<Result<ActionResult<UUID>, AMPError>> CreateUserAsync(String Username) {
-    return CompletableFuture.supplyAsync(() -> this.CreateUser(Username));
+  public CompletionStage<Result<ActionResult<UUID>, AMPError>> CreateUserAsync(
+      String Username, @Nullable Boolean IsOIDCUser, @Nullable String OIDCSub) {
+    return CompletableFuture.supplyAsync(() -> this.CreateUser(Username, IsOIDCUser, OIDCSub));
   }
 
   /**
@@ -1014,14 +1050,11 @@ public final class Core extends AMPAPI {
   /**
    * Name Description
    *
-   * @param state
    * @param redirect_uri
    * @return String
    */
-  public Result<String, AMPError> GetOIDCLoginURL(
-      @Nullable String state, @Nullable String redirect_uri) {
+  public Result<String, AMPError> GetOIDCLoginURL(@Nullable String redirect_uri) {
     Map<String, Object> args = new HashMap<>();
-    args.put("state", state);
     args.put("redirect_uri", redirect_uri);
     Type type = new TypeToken<String>() {}.getType();
     return this.APICall("Core/GetOIDCLoginURL", args, type);
@@ -1030,13 +1063,36 @@ public final class Core extends AMPAPI {
   /**
    * Name Description
    *
-   * @param state
    * @param redirect_uri
    * @return String
    */
   public CompletionStage<Result<String, AMPError>> GetOIDCLoginURLAsync(
-      @Nullable String state, @Nullable String redirect_uri) {
-    return CompletableFuture.supplyAsync(() -> this.GetOIDCLoginURL(state, redirect_uri));
+      @Nullable String redirect_uri) {
+    return CompletableFuture.supplyAsync(() -> this.GetOIDCLoginURL(redirect_uri));
+  }
+
+  /**
+   * Name Description
+   *
+   * @param redirect_uri
+   * @return String
+   */
+  public Result<String, AMPError> GetOIDCLogoutUrl(@Nullable String redirect_uri) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("redirect_uri", redirect_uri);
+    Type type = new TypeToken<String>() {}.getType();
+    return this.APICall("Core/GetOIDCLogoutUrl", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param redirect_uri
+   * @return String
+   */
+  public CompletionStage<Result<String, AMPError>> GetOIDCLogoutUrlAsync(
+      @Nullable String redirect_uri) {
+    return CompletableFuture.supplyAsync(() -> this.GetOIDCLogoutUrl(redirect_uri));
   }
 
   /**
@@ -1269,6 +1325,25 @@ public final class Core extends AMPAPI {
    */
   public CompletionStage<Result<StatusResponse, AMPError>> GetStatusAsync() {
     return CompletableFuture.supplyAsync(() -> this.GetStatus());
+  }
+
+  /**
+   * Name Description
+   *
+   * @return Map&lt;String, Object&gt;
+   */
+  public Result<Map<String, Object>, AMPError> GetStructuredDiagnostics() {
+    Type type = new TypeToken<Map<String, Object>>() {}.getType();
+    return this.APICall("Core/GetStructuredDiagnostics", type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @return Map&lt;String, Object&gt;
+   */
+  public CompletionStage<Result<Map<String, Object>, AMPError>> GetStructuredDiagnosticsAsync() {
+    return CompletableFuture.supplyAsync(() -> this.GetStructuredDiagnostics());
   }
 
   /**
@@ -1558,14 +1633,16 @@ public final class Core extends AMPAPI {
    * @param code
    * @param redirect_uri
    * @param serverId
+   * @param state
    * @return Map&lt;String, Object&gt;
    */
   public Result<Map<String, Object>, AMPError> OIDCLogin(
-      String code, String redirect_uri, UUID serverId) {
+      String code, String redirect_uri, UUID serverId, String state) {
     Map<String, Object> args = new HashMap<>();
     args.put("code", code);
     args.put("redirect_uri", redirect_uri);
     args.put("serverId", serverId);
+    args.put("state", state);
     Type type = new TypeToken<Map<String, Object>>() {}.getType();
     return this.APICall("Core/OIDCLogin", args, type);
   }
@@ -1576,11 +1653,12 @@ public final class Core extends AMPAPI {
    * @param code
    * @param redirect_uri
    * @param serverId
+   * @param state
    * @return Map&lt;String, Object&gt;
    */
   public CompletionStage<Result<Map<String, Object>, AMPError>> OIDCLoginAsync(
-      String code, String redirect_uri, UUID serverId) {
-    return CompletableFuture.supplyAsync(() -> this.OIDCLogin(code, redirect_uri, serverId));
+      String code, String redirect_uri, UUID serverId, String state) {
+    return CompletableFuture.supplyAsync(() -> this.OIDCLogin(code, redirect_uri, serverId, state));
   }
 
   /**
@@ -1734,6 +1812,29 @@ public final class Core extends AMPAPI {
    */
   public CompletionStage<Result<Void, AMPError>> ResumeAsync() {
     return CompletableFuture.supplyAsync(() -> this.Resume());
+  }
+
+  /**
+   * Name Description
+   *
+   * @param Username
+   * @return ActionResult
+   */
+  public Result<ActionResult, AMPError> RevertUserFromOIDC(String Username) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("Username", Username);
+    Type type = new TypeToken<ActionResult>() {}.getType();
+    return this.APICall("Core/RevertUserFromOIDC", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param Username
+   * @return ActionResult
+   */
+  public CompletionStage<Result<ActionResult, AMPError>> RevertUserFromOIDCAsync(String Username) {
+    return CompletableFuture.supplyAsync(() -> this.RevertUserFromOIDC(Username));
   }
 
   /**
@@ -2112,6 +2213,33 @@ public final class Core extends AMPAPI {
   /**
    * Name Description
    *
+   * @param Username
+   * @param OIDCSub
+   * @return ActionResult
+   */
+  public Result<ActionResult, AMPError> UpdateOIDCSub(String Username, @Nullable String OIDCSub) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("Username", Username);
+    args.put("OIDCSub", OIDCSub);
+    Type type = new TypeToken<ActionResult>() {}.getType();
+    return this.APICall("Core/UpdateOIDCSub", args, type);
+  }
+
+  /**
+   * Name Description
+   *
+   * @param Username
+   * @param OIDCSub
+   * @return ActionResult
+   */
+  public CompletionStage<Result<ActionResult, AMPError>> UpdateOIDCSubAsync(
+      String Username, @Nullable String OIDCSub) {
+    return CompletableFuture.supplyAsync(() -> this.UpdateOIDCSub(Username, OIDCSub));
+  }
+
+  /**
+   * Name Description
+   *
    * @param PubKey
    * @return ActionResult
    */
@@ -2130,6 +2258,25 @@ public final class Core extends AMPAPI {
    */
   public CompletionStage<Result<ActionResult, AMPError>> UpdatePublicKeyAsync(String PubKey) {
     return CompletableFuture.supplyAsync(() -> this.UpdatePublicKey(PubKey));
+  }
+
+  /**
+   * Updates the AMP system tools (ampinstmgr) to the latest release. Name Description
+   *
+   * @return ActionResult&lt;String&gt;
+   */
+  public Result<ActionResult<String>, AMPError> UpdateTools() {
+    Type type = new TypeToken<ActionResult<String>>() {}.getType();
+    return this.APICall("Core/UpdateTools", type);
+  }
+
+  /**
+   * Updates the AMP system tools (ampinstmgr) to the latest release. Name Description
+   *
+   * @return ActionResult&lt;String&gt;
+   */
+  public CompletionStage<Result<ActionResult<String>, AMPError>> UpdateToolsAsync() {
+    return CompletableFuture.supplyAsync(() -> this.UpdateTools());
   }
 
   /**

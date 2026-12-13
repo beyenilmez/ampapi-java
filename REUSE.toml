@@ -54,6 +54,11 @@ path = [
 SPDX-FileCopyrightText = "2024-2025 Dylan Sperrer"
 SPDX-License-Identifier = "MIT"
 
+[[annotations]]
+path = "codegen/specs/TypeSpec.json"
+SPDX-FileCopyrightText = ["2024-2025 Dylan Sperrer", "2026 Bedirhan Yenilmez"]
+SPDX-License-Identifier = "MIT"
+
 # Gradle wrapper.
 [[annotations]]
 path = ["gradlew", "gradlew.bat"]

@@ -137,11 +137,14 @@ public final class FileManagerPlugin extends AMPAPI {
    * Name Description
    *
    * @param PathToArchive
+   * @param OverwriteExisting
    * @return ActionResult
    */
-  public Result<ActionResult, AMPError> CreateArchive(String PathToArchive) {
+  public Result<ActionResult, AMPError> CreateArchive(
+      String PathToArchive, @Nullable Boolean OverwriteExisting) {
     Map<String, Object> args = new HashMap<>();
     args.put("PathToArchive", PathToArchive);
+    args.put("OverwriteExisting", OverwriteExisting);
     Type type = new TypeToken<ActionResult>() {}.getType();
     return this.APICall("FileManagerPlugin/CreateArchive", args, type);
   }
@@ -150,10 +153,13 @@ public final class FileManagerPlugin extends AMPAPI {
    * Name Description
    *
    * @param PathToArchive
+   * @param OverwriteExisting
    * @return ActionResult
    */
-  public CompletionStage<Result<ActionResult, AMPError>> CreateArchiveAsync(String PathToArchive) {
-    return CompletableFuture.supplyAsync(() -> this.CreateArchive(PathToArchive));
+  public CompletionStage<Result<ActionResult, AMPError>> CreateArchiveAsync(
+      String PathToArchive, @Nullable Boolean OverwriteExisting) {
+    return CompletableFuture.supplyAsync(
+        () -> this.CreateArchive(PathToArchive, OverwriteExisting));
   }
 
   /**
@@ -204,6 +210,30 @@ public final class FileManagerPlugin extends AMPAPI {
   public CompletionStage<Result<ActionResult, AMPError>> DownloadFileFromURLAsync(
       URI Source, String TargetDirectory) {
     return CompletableFuture.supplyAsync(() -> this.DownloadFileFromURL(Source, TargetDirectory));
+  }
+
+  /**
+   * Download an entire folder as a zip archive Name Description
+   *
+   * @param DirectoryPath
+   * @return ActionResult&lt;String&gt;
+   */
+  public Result<ActionResult<String>, AMPError> DownloadFolderAsZip(String DirectoryPath) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("DirectoryPath", DirectoryPath);
+    Type type = new TypeToken<ActionResult<String>>() {}.getType();
+    return this.APICall("FileManagerPlugin/DownloadFolderAsZip", args, type);
+  }
+
+  /**
+   * Download an entire folder as a zip archive Name Description
+   *
+   * @param DirectoryPath
+   * @return ActionResult&lt;String&gt;
+   */
+  public CompletionStage<Result<ActionResult<String>, AMPError>> DownloadFolderAsZipAsync(
+      String DirectoryPath) {
+    return CompletableFuture.supplyAsync(() -> this.DownloadFolderAsZip(DirectoryPath));
   }
 
   /**
@@ -310,7 +340,7 @@ public final class FileManagerPlugin extends AMPAPI {
    * @return FileChunkData
    */
   public Result<FileChunkData, AMPError> GetFileChunk(
-      String Filename, Integer Position, Integer Length) {
+      String Filename, Long Position, Integer Length) {
     Map<String, Object> args = new HashMap<>();
     args.put("Filename", Filename);
     args.put("Position", Position);
@@ -328,7 +358,7 @@ public final class FileManagerPlugin extends AMPAPI {
    * @return FileChunkData
    */
   public CompletionStage<Result<FileChunkData, AMPError>> GetFileChunkAsync(
-      String Filename, Integer Position, Integer Length) {
+      String Filename, Long Position, Integer Length) {
     return CompletableFuture.supplyAsync(() -> this.GetFileChunk(Filename, Position, Length));
   }
 
@@ -341,7 +371,7 @@ public final class FileManagerPlugin extends AMPAPI {
    * @return ActionResult&lt;String&gt;
    */
   public Result<ActionResult<String>, AMPError> ReadFileChunk(
-      String Filename, Integer Offset, @Nullable Integer ChunkSize) {
+      String Filename, Long Offset, @Nullable Long ChunkSize) {
     Map<String, Object> args = new HashMap<>();
     args.put("Filename", Filename);
     args.put("Offset", Offset);
@@ -359,7 +389,7 @@ public final class FileManagerPlugin extends AMPAPI {
    * @return ActionResult&lt;String&gt;
    */
   public CompletionStage<Result<ActionResult<String>, AMPError>> ReadFileChunkAsync(
-      String Filename, Integer Offset, @Nullable Integer ChunkSize) {
+      String Filename, Long Offset, @Nullable Long ChunkSize) {
     return CompletableFuture.supplyAsync(() -> this.ReadFileChunk(Filename, Offset, ChunkSize));
   }
 
@@ -490,6 +520,34 @@ public final class FileManagerPlugin extends AMPAPI {
   }
 
   /**
+   * Upload an entire folder as a set of files with relative paths Name Description
+   *
+   * @param TargetDirectory
+   * @param Files
+   * @return ActionResult
+   */
+  public Result<ActionResult, AMPError> UploadFolder(
+      String TargetDirectory, List<FolderUploadFile> Files) {
+    Map<String, Object> args = new HashMap<>();
+    args.put("TargetDirectory", TargetDirectory);
+    args.put("Files", Files);
+    Type type = new TypeToken<ActionResult>() {}.getType();
+    return this.APICall("FileManagerPlugin/UploadFolder", args, type);
+  }
+
+  /**
+   * Upload an entire folder as a set of files with relative paths Name Description
+   *
+   * @param TargetDirectory
+   * @param Files
+   * @return ActionResult
+   */
+  public CompletionStage<Result<ActionResult, AMPError>> UploadFolderAsync(
+      String TargetDirectory, List<FolderUploadFile> Files) {
+    return CompletableFuture.supplyAsync(() -> this.UploadFolder(TargetDirectory, Files));
+  }
+
+  /**
    * Name Description
    *
    * @param Filename
@@ -499,7 +557,7 @@ public final class FileManagerPlugin extends AMPAPI {
    * @return ActionResult
    */
   public Result<ActionResult, AMPError> WriteFileChunk(
-      String Filename, String Data, Integer Offset, Boolean FinalChunk) {
+      String Filename, String Data, Long Offset, Boolean FinalChunk) {
     Map<String, Object> args = new HashMap<>();
     args.put("Filename", Filename);
     args.put("Data", Data);
@@ -519,7 +577,7 @@ public final class FileManagerPlugin extends AMPAPI {
    * @return ActionResult
    */
   public CompletionStage<Result<ActionResult, AMPError>> WriteFileChunkAsync(
-      String Filename, String Data, Integer Offset, Boolean FinalChunk) {
+      String Filename, String Data, Long Offset, Boolean FinalChunk) {
     return CompletableFuture.supplyAsync(
         () -> this.WriteFileChunk(Filename, Data, Offset, FinalChunk));
   }

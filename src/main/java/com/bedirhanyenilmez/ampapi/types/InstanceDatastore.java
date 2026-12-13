@@ -20,7 +20,7 @@ import java.util.List;
  */
 public record InstanceDatastore(
     Boolean Active,
-    Integer CurrentUsageMB,
+    Long CurrentUsageMB,
     String Description,
     String Directory,
     String FriendlyName,
@@ -29,5 +29,5 @@ public record InstanceDatastore(
     Boolean IsInternal,
     Integer Priority,
     String SanitisedName,
-    Integer SoftLimitMB,
+    Long SoftLimitMB,
     List<String> Tags) {}
