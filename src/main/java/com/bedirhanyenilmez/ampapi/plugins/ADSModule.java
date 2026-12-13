@@ -124,10 +124,9 @@ public final class ADSModule extends AMPAPI {
       @Nullable String NewFriendlyName,
       @Nullable String Secret,
       @Nullable Boolean RestartIfPreviouslyRunning) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.ApplyTemplate(
-                InstanceID, TemplateID, NewFriendlyName, Secret, RestartIfPreviouslyRunning));
+    return CompletableFuture.supplyAsync(() ->
+        this.ApplyTemplate(
+            InstanceID, TemplateID, NewFriendlyName, Secret, RestartIfPreviouslyRunning));
   }
 
   /**
@@ -215,9 +214,8 @@ public final class ADSModule extends AMPAPI {
       String Host,
       Integer Port,
       UUID InstanceID) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.AttachADSWithPairingCode(PairingCode, Friendly, IsHTTPS, Host, Port, InstanceID));
+    return CompletableFuture.supplyAsync(() ->
+        this.AttachADSWithPairingCode(PairingCode, Friendly, IsHTTPS, Host, Port, InstanceID));
   }
 
   /**
@@ -389,25 +387,24 @@ public final class ADSModule extends AMPAPI {
       @Nullable Integer TargetDatastore,
       @Nullable PostCreateAppActions PostCreate,
       @Nullable String Group) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.CreateInstance(
-                TargetADSInstance,
-                NewInstanceId,
-                Module,
-                InstanceName,
-                FriendlyName,
-                IPBinding,
-                PortNumber,
-                AdminUsername,
-                AdminPassword,
-                ProvisionSettings,
-                AutoConfigure,
-                StartOnBoot,
-                DisplayImageSource,
-                TargetDatastore,
-                PostCreate,
-                Group));
+    return CompletableFuture.supplyAsync(() ->
+        this.CreateInstance(
+            TargetADSInstance,
+            NewInstanceId,
+            Module,
+            InstanceName,
+            FriendlyName,
+            IPBinding,
+            PortNumber,
+            AdminUsername,
+            AdminPassword,
+            ProvisionSettings,
+            AutoConfigure,
+            StartOnBoot,
+            DisplayImageSource,
+            TargetDatastore,
+            PostCreate,
+            Group));
   }
 
   /**
@@ -462,16 +459,15 @@ public final class ADSModule extends AMPAPI {
       @Nullable Boolean StartOnBoot,
       @Nullable Integer TargetDatastore,
       @Nullable String Group) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.CreateInstanceFromSpec(
-                SpecId,
-                TargetADSInstance,
-                FriendlyName,
-                PostCreate,
-                StartOnBoot,
-                TargetDatastore,
-                Group));
+    return CompletableFuture.supplyAsync(() ->
+        this.CreateInstanceFromSpec(
+            SpecId,
+            TargetADSInstance,
+            FriendlyName,
+            PostCreate,
+            StartOnBoot,
+            TargetDatastore,
+            Group));
   }
 
   /**
@@ -689,19 +685,18 @@ public final class ADSModule extends AMPAPI {
       @Nullable String Secret,
       @Nullable Map<String, String> ExtraProvisionSettings,
       @Nullable PostCreateAppActions PostCreate) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.DeployTemplate(
-                TemplateID,
-                NewUsername,
-                NewPassword,
-                NewEmail,
-                RequiredTags,
-                Tag,
-                FriendlyName,
-                Secret,
-                ExtraProvisionSettings,
-                PostCreate));
+    return CompletableFuture.supplyAsync(() ->
+        this.DeployTemplate(
+            TemplateID,
+            NewUsername,
+            NewPassword,
+            NewEmail,
+            RequiredTags,
+            Tag,
+            FriendlyName,
+            Secret,
+            ExtraProvisionSettings,
+            PostCreate));
   }
 
   /**
@@ -1215,10 +1210,8 @@ public final class ADSModule extends AMPAPI {
       PortProtocol Protocol,
       String Description,
       Boolean Open) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.ModifyCustomFirewallRule(
-                instanceId, PortNumber, Range, Protocol, Description, Open));
+    return CompletableFuture.supplyAsync(() ->
+        this.ModifyCustomFirewallRule(instanceId, PortNumber, Range, Protocol, Description, Open));
   }
 
   /**
@@ -1427,10 +1420,9 @@ public final class ADSModule extends AMPAPI {
       String password,
       String twoFactorToken,
       String friendlyName) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.RegisterTarget(
-                controllerUrl, myUrl, username, password, twoFactorToken, friendlyName));
+    return CompletableFuture.supplyAsync(() ->
+        this.RegisterTarget(
+            controllerUrl, myUrl, username, password, twoFactorToken, friendlyName));
   }
 
   /**
@@ -1912,26 +1904,25 @@ public final class ADSModule extends AMPAPI {
       @Nullable Map<String, String> CustomMountBindings,
       @Nullable List<String> ExtraContainerPackages,
       @Nullable Boolean IsMultiIPAware) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.UpdateInstanceInfo(
-                InstanceId,
-                FriendlyName,
-                Description,
-                StartOnBoot,
-                Suspended,
-                ExcludeFromFirewall,
-                RunInContainer,
-                ContainerMemory,
-                MemoryPolicy,
-                ContainerMaxCPU,
-                ContainerImage,
-                ContainerSwap,
-                WelcomeMessage,
-                DisplayGroup,
-                CustomMountBindings,
-                ExtraContainerPackages,
-                IsMultiIPAware));
+    return CompletableFuture.supplyAsync(() ->
+        this.UpdateInstanceInfo(
+            InstanceId,
+            FriendlyName,
+            Description,
+            StartOnBoot,
+            Suspended,
+            ExcludeFromFirewall,
+            RunInContainer,
+            ContainerMemory,
+            MemoryPolicy,
+            ContainerMaxCPU,
+            ContainerImage,
+            ContainerSwap,
+            WelcomeMessage,
+            DisplayGroup,
+            CustomMountBindings,
+            ExtraContainerPackages,
+            IsMultiIPAware));
   }
 
   /**

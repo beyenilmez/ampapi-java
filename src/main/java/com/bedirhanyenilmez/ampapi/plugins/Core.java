@@ -2179,15 +2179,14 @@ public final class Core extends AMPAPI {
       Boolean CannotChangePassword,
       Boolean MustChangePassword,
       @Nullable String EmailAddress) {
-    return CompletableFuture.supplyAsync(
-        () ->
-            this.UpdateUserInfo(
-                Username,
-                Disabled,
-                PasswordExpires,
-                CannotChangePassword,
-                MustChangePassword,
-                EmailAddress));
+    return CompletableFuture.supplyAsync(() ->
+        this.UpdateUserInfo(
+            Username,
+            Disabled,
+            PasswordExpires,
+            CannotChangePassword,
+            MustChangePassword,
+            EmailAddress));
   }
 
   /**

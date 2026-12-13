@@ -65,13 +65,12 @@ public class RefreshingAuthProvider extends BasicAuthProvider {
 
     return HTTPReq.<LoginResponse>APICall(
             this.dataSource + "Core/Login", this.requestMethod, args, LoginResponse.class)
-        .map(
-            loginResponse -> {
-              if (loginResponse.success()) {
-                this.update(loginResponse);
-              }
-              return loginResponse;
-            });
+        .map(loginResponse -> {
+          if (loginResponse.success()) {
+            this.update(loginResponse);
+          }
+          return loginResponse;
+        });
   }
 
   public static Builder builder() {
