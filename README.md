@@ -8,6 +8,7 @@ Library versions are independent of AMP versions.
 
 | Library release | AMP API specification |
 | --- | --- |
+| 2.0.0 | 2.8.0.10 |
 | 1.0.0 | 2.6.2.0 |
 
 ## Usage
