@@ -7,6 +7,7 @@ path = [
     ".mise/**",
     ".gitattributes",
     ".gitignore",
+    "CHANGELOG.md",
     "gradle.properties",
     "gradle/libs.versions.toml",
     "mise.toml",
