@@ -6,7 +6,7 @@ result4j = "1.2.0"
 mavenPublish = "0.31.0"
 spotless = "7.0.4"
 # renovate: datasource=maven depName=com.google.googlejavaformat:google-java-format
-googleJavaFormat = "1.24.0"
+googleJavaFormat = "2.0.0"
 
 [libraries]
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
