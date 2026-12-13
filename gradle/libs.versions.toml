@@ -1,0 +1,18 @@
+[versions]
+java = "21"
+annotations = "26.0.2"
+gson = "2.13.1"
+result4j = "1.2.0"
+mavenPublish = "0.31.0"
+spotless = "7.0.4"
+# renovate: datasource=maven depName=com.google.googlejavaformat:google-java-format
+googleJavaFormat = "1.24.0"
+
+[libraries]
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+result4j = { module = "com.github.sviperll:result4j", version.ref = "result4j" }
+
+[plugins]
+maven-publish = { id = "com.vanniktech.maven.publish.base", version.ref = "mavenPublish" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

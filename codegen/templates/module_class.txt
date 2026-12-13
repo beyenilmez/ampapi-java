@@ -1,0 +1,19 @@
+package com.bedirhanyenilmez.ampapi.modules;
+
+import com.bedirhanyenilmez.ampapi.auth.AuthProvider;
+import com.bedirhanyenilmez.ampapi.plugins.*;
+
+/**
+ * {ModuleName} Module
+ */
+public class {ModuleName} extends CommonAPI {
+{LoadedPlugins}
+
+    /**
+     * Constructor
+     * @param authProvider The AuthProvider to use
+     */
+    public {ModuleName}(AuthProvider authProvider) {
+        super(authProvider);
+{PluginInit}    }
+}

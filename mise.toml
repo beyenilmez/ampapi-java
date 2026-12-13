@@ -1,0 +1,36 @@
+[settings]
+lockfile = true
+
+[tools]
+java = "temurin-21"
+python = "3.15.3"
+uv = "0.13.13"
+"pipx:reuse" = "6.3.0"
+
+[tasks.build]
+run = "./gradlew build"
+
+[tasks.publish]
+run = "./gradlew publishAndReleaseToMavenCentral"
+
+[tasks."publish:local"]
+run = "./gradlew publishToMavenLocal"
+
+[tasks.lint]
+depends = ["lint:format", "lint:licenses"]
+
+[tasks."lint:format"]
+run = "./gradlew spotlessCheck"
+
+[tasks."lint:licenses"]
+run = "reuse lint"
+
+[tasks.format]
+run = "./gradlew spotlessApply"
+
+[tasks.generate]
+dir = "codegen"
+run = "uv run --script ampapi_gen.py && ../gradlew -p .. spotlessApply"
+
+[tasks."spec:update"]
+run = "uv run --script codegen/generate_spec.py"

@@ -1,0 +1,60 @@
+{
+  "ADS": [
+    "ADSModule",
+    "CommonCorePlugin",
+    "Core",
+    "EmailSenderPlugin",
+    "FileManagerPlugin"
+  ],
+  "FiveM": [
+    "AnalyticsPlugin",
+    "CommonCorePlugin",
+    "Core",
+    "EmailSenderPlugin",
+    "FileManagerPlugin",
+    "FiveMModule",
+    "LocalFileBackupPlugin"
+  ],
+  "GenericModule": [
+    "AnalyticsPlugin",
+    "CommonCorePlugin",
+    "Core",
+    "EmailSenderPlugin",
+    "FileManagerPlugin",
+    "GenericModule",
+    "LocalFileBackupPlugin",
+    "RCONPlugin",
+    "steamcmdplugin"
+  ],
+  "Minecraft": [
+    "AnalyticsPlugin",
+    "CommonCorePlugin",
+    "Core",
+    "EmailSenderPlugin",
+    "FileManagerPlugin",
+    "LocalFileBackupPlugin",
+    "MinecraftModule"
+  ],
+  "Rust": [
+    "AnalyticsPlugin",
+    "CommonCorePlugin",
+    "Core",
+    "EmailSenderPlugin",
+    "FileManagerPlugin",
+    "LocalFileBackupPlugin",
+    "RCONPlugin",
+    "RustModule",
+    "steamcmdplugin"
+  ],
+  "srcds": [
+    "AnalyticsPlugin",
+    "CommonCorePlugin",
+    "Core",
+    "EmailSenderPlugin",
+    "FileManagerPlugin",
+    "LocalFileBackupPlugin",
+    "RCONPlugin",
+    "srcdsModule",
+    "steamcmdplugin"
+  ]
+}

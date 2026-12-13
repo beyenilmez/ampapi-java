@@ -1,0 +1,7 @@
+ampapi-java is derived from https://github.com/p0t4t0sandwich/ampapi.
+Original author: Dylan Sperrer (https://github.com/p0t4t0sandwich).
+Initial upstream commit: https://github.com/p0t4t0sandwich/ampapi/commit/ada51ce80120203e67d571c625f6a31f28e50488
+
+This project is licensed under MIT; see LICENSE.
+Original MIT licenses are preserved in third-party-licenses/java/LICENSE.txt (Java library)
+and third-party-licenses/LICENSE.md (shared specifications and tooling).

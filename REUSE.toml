@@ -1,0 +1,64 @@
+version = 1
+
+# Project configuration and metadata.
+[[annotations]]
+path = [
+    ".github/**",
+    ".mise/**",
+    ".gitattributes",
+    ".gitignore",
+    "gradle.properties",
+    "gradle/libs.versions.toml",
+    "mise.toml",
+    "mise.lock",
+    "NOTICE",
+    "REUSE.toml",
+    "settings.gradle.kts",
+    "version.txt",
+]
+SPDX-FileCopyrightText = "2026 Bedirhan Yenilmez"
+SPDX-License-Identifier = "MIT"
+
+# Upstream-derived files.
+[[annotations]]
+path = [
+    "build.gradle.kts",
+    "gradle/wrapper/gradle-wrapper.properties",
+]
+SPDX-FileCopyrightText = ["2023 Dylan Sperrer", "2026 Bedirhan Yenilmez"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "README.md"
+SPDX-FileCopyrightText = ["2024-2025 Dylan Sperrer", "2026 Bedirhan Yenilmez"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "src/main/java/**"
+SPDX-FileCopyrightText = "2025 Dylan Sperrer - dylan@sperrer.ca"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["codegen/ampapi_gen.py", "codegen/templates/**"]
+SPDX-FileCopyrightText = "2023 Dylan Sperrer"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    "codegen/specs/**",
+    "codegen/spec_types.py",
+    "codegen/generate_spec.py",
+    "codegen/ampapi_simple.py",
+]
+SPDX-FileCopyrightText = "2024-2025 Dylan Sperrer"
+SPDX-License-Identifier = "MIT"
+
+# Gradle wrapper.
+[[annotations]]
+path = ["gradlew", "gradlew.bat"]
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "gradle/wrapper/gradle-wrapper.jar"
+SPDX-FileCopyrightText = "the original author or authors"
+SPDX-License-Identifier = "Apache-2.0"
