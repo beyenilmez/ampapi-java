@@ -22,7 +22,7 @@ Requires Java 21 or newer.
 <dependency>
     <groupId>com.bedirhanyenilmez</groupId>
     <artifactId>ampapi</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
@@ -34,7 +34,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.bedirhanyenilmez:ampapi:1.0.0'
+    implementation 'com.bedirhanyenilmez:ampapi:2.0.0'
 }
 ```
 
@@ -46,7 +46,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.bedirhanyenilmez:ampapi:1.0.0")
+    implementation("com.bedirhanyenilmez:ampapi:2.0.0")
 }
 ```
 
