@@ -1,4 +1,4 @@
-import com.vanniktech.maven.publish.SonatypeHost
+import com.vanniktech.maven.publish.DeploymentValidation
 
 plugins {
     `java-library`
@@ -83,7 +83,7 @@ publishing {
 }
 
 mavenPublishing {
-    publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL)
+    publishToMavenCentral(validateDeployment = DeploymentValidation.PUBLISHED)
     if (providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
