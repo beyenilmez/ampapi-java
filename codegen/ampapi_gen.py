@@ -5,6 +5,7 @@ from json import loads
 from typing import Any
 
 import re
+import shutil
 from pathlib import Path
 from spec_types import TypeDef, TypeField
 
@@ -20,12 +21,14 @@ cs_to_java = {
     "Guid": "UUID",
     "Int32": "Integer",
     "Int64": "Integer",
+    "IEnumerable": "List",
     "IPAddress": "InetAddress",
     "JSONRawResponse": "Map<String, Object>",
     "JObject": "Map<String, Object>",
     "List": "List",
     "Object": "Object",
     "String": "String",
+    "Task": "Void",
     "TimeSpan": "String",
     "Uri": "URI",
     "Void": "Void",
@@ -67,37 +70,35 @@ class CodeGen:
             self._load_module_inheritance()
 
     def _convert_type(self, type_name: str, optional: bool = False) -> str:
-            converted_type = ""
-            if type_name.startswith("List<"):
-                inner = type_name.replace("List<", "").replace(">", "")
-                t = self._convert_type(inner)
-                converted_type = f"List<{t}>"
-            elif type_name.startswith("Dictionary<"):
-                stripped = type_name[11:-1]
-                split = stripped.split(", ", 1)
-                left = self._convert_type(split[0])
-                right = self._convert_type(split[1])
-                converted_type = f"Map<{left}, {right}>"
-            elif "Nullable<" in type_name:
-                t = type_name.replace("Nullable<", "").replace(">", "")
-                if t in cs_to_java:
-                    t = cs_to_java[t]
-                converted_type = f"{t}"
-            elif "ActionResult<" in type_name:
-                t = type_name.replace("ActionResult<", "").replace(">", "")
-                if t in cs_to_java:
-                    t = cs_to_java[t]
-                converted_type = f"ActionResult<{t}>"
+        type_name = type_name.strip()
+        if "<" in type_name and type_name.endswith(">"):
+            generic_type, inner = type_name.split("<", 1)
+            inner = inner[:-1]
+            arguments = []
+            depth = 0
+            start = 0
+            for index, char in enumerate(inner):
+                if char == "<":
+                    depth += 1
+                elif char == ">":
+                    depth -= 1
+                elif char == "," and depth == 0:
+                    arguments.append(self._convert_type(inner[start:index]))
+                    start = index + 1
+            arguments.append(self._convert_type(inner[start:]))
+
+            if generic_type in ("Nullable", "Task"):
+                converted_type = arguments[0]
             else:
-                if type_name in cs_to_java:
-                    converted_type = cs_to_java[type_name]
-                else:
-                    converted_type = type_name
+                generic_type = cs_to_java.get(generic_type, generic_type)
+                converted_type = f"{generic_type}<{', '.join(arguments)}>"
+        else:
+            converted_type = cs_to_java.get(type_name, type_name)
 
-            if optional:
-                converted_type = f"Optional<{converted_type}>"
+        if optional:
+            converted_type = f"Optional<{converted_type}>"
 
-            return converted_type
+        return converted_type
 
     def generate_types(self) -> None:
         """Generates API Types"""
@@ -399,6 +400,13 @@ class CodeGen:
 
     def generate(self) -> None:
         """Generate Code"""
+        output_root = Path("../src/main/java/com/bedirhanyenilmez/ampapi")
+        for directory in ("types", "plugins", "modules"):
+            path = output_root / directory
+            if path.exists():
+                shutil.rmtree(path)
+            path.mkdir(parents=True)
+
         self.generate_types()
         self.generate_plugins()
         self.generate_modules()

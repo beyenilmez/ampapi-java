@@ -41,7 +41,7 @@ SPDX-License-Identifier = "MIT"
 
 [[annotations]]
 path = ["codegen/ampapi_gen.py", "codegen/templates/**"]
-SPDX-FileCopyrightText = "2023 Dylan Sperrer"
+SPDX-FileCopyrightText = ["2023 Dylan Sperrer", "2026 Bedirhan Yenilmez"]
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
